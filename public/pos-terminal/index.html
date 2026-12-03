@@ -323,12 +323,18 @@ https://github.com/rsms/inter/blob/master/LICENSE.txt
   color-scheme: dark;
   font-family: 'Terminal Inter', Inter, sans-serif;
   font-variation-settings: "opsz" 32;
-  background: #141619;
+  background: #0b0b0b;
   color: #fafcff;
 }
 
 * { box-sizing: border-box; }
-body { margin: 0; min-height: 100svh; display: grid; place-items: center; }
+body {
+  margin: 0;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(#0b0b0b, #1f1f1f);
+}
 button { font: inherit; }
 h1, h2, p { margin: 0; }
 [hidden] { display: none !important; }
@@ -420,6 +426,9 @@ h1, h2, p { margin: 0; }
 }
 
 .terminal {
+  --demo-height: 100svh;
+  /* Figma: a 324 × 720 screen in a page 832 px tall. */
+  --demo-screen-width: min(calc(var(--demo-height) * 324 / 832), calc(100vw * 324 / 372), 550px);
   --edge: 5.5556cqw;
   --gap: 1.1111cqw;
   --amount-block-padding: calc(12 * 100cqw / 720);
@@ -443,11 +452,13 @@ h1, h2, p { margin: 0; }
   --fade-stop: 50.149%;
   position: relative;
   isolation: isolate;
-  width: min(calc((100svh - 32px) * .45), calc(100vw - 32px), 550px);
+  width: var(--demo-screen-width);
   aspect-ratio: 720 / 1600;
   overflow: hidden;
   overflow: clip;
   border-radius: 12.2222% / 5.5%;
+  outline: 1px solid rgb(255 255 255 / 15%);
+  outline-offset: calc(var(--demo-screen-width) * 12 / 324);
   background: #000;
   container-type: size;
 }
@@ -1033,7 +1044,7 @@ h1, h2, p { margin: 0; }
     width: min(calc(100vw - 24px), 540px);
   }
   .gradient-picker__choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .terminal { width: min(calc((100svh - 80px) * .45), calc(100vw - 24px), 550px); }
+  .terminal { --demo-height: calc(100svh - 80px); }
 }
 @media (max-width: 340px) {
   .gradient-picker__option { gap: 6px; padding-inline: 5px; font-size: .8125rem; }
